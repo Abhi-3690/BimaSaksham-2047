@@ -21,3 +21,24 @@ export async function getAIStatus() {
 
   return response.json();
 }
+
+export async function calculateFamilyShield(payload) {
+  const response = await fetch(`${API_BASE}/api/family-shield/calculate`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      data.detail?.[0]?.msg || "Unable to calculate protection gap."
+    );
+  }
+
+  return data;
+}
